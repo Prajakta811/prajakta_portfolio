@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prajakta Shinde - Resume</title>
+<!--
+  Source for public/resume/prajakta-shinde-resume.pdf
+  Edit this file, then rebuild the PDF (see README.md).
+-->
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.38;
+    color: #1d1c1a;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: -0.3px; font-weight: 700; }
+  .title { margin: 1px 0 6px; font-size: 11pt; color: #1f3a32; font-weight: 600; }
+  .contact { font-size: 9pt; color: #444; }
+  .contact span + span::before { content: "  |  "; color: #aaa; white-space: pre; }
+  h2 {
+    margin: 11px 0 5px;
+    padding-bottom: 3px;
+    border-bottom: 1.2px solid #1f3a32;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #1f3a32;
+  }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .row b { font-size: 10.3pt; }
+  .muted { color: #555; }
+  .date { color: #444; font-size: 9.3pt; white-space: nowrap; }
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin-bottom: 2.5px; }
+  li::marker { color: #1f3a32; }
+  .project { margin-bottom: 5px; }
+  .project p { margin-top: 1px; }
+  .tech { font-size: 9pt; color: #555; }
+  .skills p { margin-bottom: 2px; }
+  .edu { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Prajakta Shinde</h1>
+<p class="title">Full Stack Developer</p>
+<p class="contact">
+  <span>Mumbai, India</span>
+  <span><a href="mailto:prajaktas811@gmail.com">prajaktas811@gmail.com</a></span>
+  <span><a href="tel:+917058483374">+91 70584 83374</a></span>
+</p>
+<p class="contact">
+  <span><a href="https://www.linkedin.com/in/iam-prajakta-shinde/">linkedin.com/in/iam-prajakta-shinde</a></span>
+  <span><a href="https://github.com/Prajakta811">github.com/Prajakta811</a></span>
+  <span><a href="https://prajakta-portfolio-ten.vercel.app">prajakta-portfolio-ten.vercel.app</a></span>
+</p>
+
+<h2>Summary</h2>
+<p>
+  Full stack developer with 2 years of experience building fintech products: banking admin panels,
+  a payments platform for businesses and a white-label product. Works with <b>React, Next.js and TypeScript</b>
+  on the frontend and <b>Node.js, Fastify, PostgreSQL and Prisma</b> on the backend. Comfortable following
+  a problem from the screen through the API, queue and database to find what actually went wrong.
+</p>
+
+<h2>Experience</h2>
+<div class="row"><b>Full Stack Developer, Trexo Fintech Pvt Ltd</b><span class="date">Mumbai</span></div>
+<ul>
+  <li>Build customer and admin screens in <b>React and Next.js</b>: reusable components, validated forms
+      (React Hook Form, Zod), transaction search, filters, pagination and report exports.</li>
+  <li>Develop <b>Node.js / Fastify REST APIs</b> with request validation, authenticated routes and transaction lookup.</li>
+  <li>Query financial data with <b>PostgreSQL and Prisma</b>; combine transaction sources with SQL aggregation
+      for payout totals, amount-slab summaries and payment-mode reports.</li>
+  <li>Work on <b>bank callbacks and webhooks</b>: matching callbacks to transactions, status updates and queue-based
+      webhook delivery with Redis and BullMQ; debug payment failures by tracing callbacks, services and database records.</li>
+  <li>Built <b>maker–checker approval flows</b> and role-specific screens for banking operations.</li>
+  <li>Manage server state with <b>TanStack Query</b> and Axios; keep large tables responsive with React Table
+      and React Window virtualization.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="project">
+  <div class="row"><b>Trexo Edge: Payments Platform for Businesses</b><span class="date">Frontend + Backend</span></div>
+  <p>Customer app for payouts, fund top-ups and transaction history, plus the APIs behind it: transaction
+     retrieval, payin/payout reporting, bank callbacks and webhook delivery.</p>
+  <p class="tech">React, TypeScript, Node.js, Fastify, PostgreSQL, Prisma, Redis, BullMQ</p>
+</div>
+<div class="project">
+  <div class="row"><b>Sai Siddhi: Banking Admin for a Credit Society</b><span class="date">Frontend</span></div>
+  <p>Admin, maker and checker workspaces for customer records, documents, statements, manual transfers,
+     reconciliation and staff management; also worked on the society's public website.</p>
+  <p class="tech">Next.js, TypeScript, Tailwind CSS, Axios</p>
+</div>
+<div class="project">
+  <div class="row"><b>Trexo Admin: Internal Operations Workspace</b><span class="date">Frontend</span></div>
+  <p>Shared layout and modules for customer onboarding, reseller management, account statements,
+     reconciliation and product/plan configuration, with API calls kept in a separate service layer.</p>
+  <p class="tech">Next.js, TypeScript, Tailwind CSS, TanStack Query</p>
+</div>
+<div class="project">
+  <div class="row"><b>White-label Financial Platform</b><span class="date">Frontend</span></div>
+  <p>Admin panel and customer screens for a rebrandable product, including a theme editor with live preview
+     that applies a partner's logo and colours across both dashboards.</p>
+  <p class="tech">React, JavaScript, Vite, Tailwind CSS</p>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Frontend:</b> React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS</p>
+  <p><b>Backend &amp; data:</b> Node.js, Fastify, Express, REST APIs, PostgreSQL, SQL, Prisma, Redis, BullMQ, Webhooks</p>
+  <p><b>State &amp; forms:</b> TanStack Query, Zustand, Axios, React Hook Form, Zod, React Table, React Window</p>
+  <p><b>Tools:</b> Git, GitHub, GitLab, Postman, Vite</p>
+</div>
+
+<h2>Education</h2>
+<div class="edu row"><span><b>Masai School</b>, Full Stack Web Development (full-time program)</span></div>
+<div class="edu row"><span><b>K.B.P. College of Engineering, Satara</b>, Bachelor of Engineering</span></div>
+
+</body>
+</html>

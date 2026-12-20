@@ -47,3 +47,5 @@ out/
 !.env.example
 *.tsbuildinfo
 .DS_Store
+# unredacted originals - never publish these
+/screenshots-original/

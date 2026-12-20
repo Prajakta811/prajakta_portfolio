@@ -2,142 +2,76 @@
 
 import { useState, type CSSProperties } from "react";
 
+// Made-up brands, just to show how one theme setting changes the whole screen.
 const brands = [
-  {
-    name: "North",
-    mark: "N",
-    primary: "#284b42",
-    surface: "#e8efeb",
-    background: "#f5f8f5",
-    font: "Arial, sans-serif",
-  },
-  {
-    name: "Forma",
-    mark: "ƒ",
-    primary: "#5a3b79",
-    surface: "#eee8f3",
-    background: "#faf7fc",
-    font: "Georgia, serif",
-  },
-  {
-    name: "Copper",
-    mark: "C",
-    primary: "#913d27",
-    surface: "#f4e8df",
-    background: "#fcf8f3",
-    font: "Arial, sans-serif",
-  },
+  { name: "Juniper", primary: "#b8863c", soft: "#f7efe2" },
+  { name: "Northwind", primary: "#2f5d50", soft: "#e7f0ec" },
+  { name: "Plum", primary: "#6b3f7d", soft: "#f1e9f4" },
+  { name: "Harbor", primary: "#245a8f", soft: "#e6eef7" },
 ];
 
-type BrandStyle = CSSProperties & {
-  "--brand-primary": string;
-  "--brand-surface": string;
-  "--brand-background": string;
-};
-
 export default function BrandingDemo() {
-  const [brandIndex, setBrandIndex] = useState(0);
-  const brand = brands[brandIndex];
-
-  const style: BrandStyle = {
-    "--brand-primary": brand.primary,
-    "--brand-surface": brand.surface,
-    "--brand-background": brand.background,
-    fontFamily: brand.font,
-  };
+  const [brand, setBrand] = useState(brands[0]);
+  const style = { "--brand": brand.primary, "--brand-soft": brand.soft } as CSSProperties;
 
   return (
-    <section className="brand-section" aria-label="Interactive branding demo">
-      <div className="brand-intro">
-        <p className="eyebrow muted">THE FEATURE, IN A SMALL DEMO</p>
-
-        <h2>
-          Same product.
-          <br />
-          <span className="serif-text">Your identity.</span>
-        </h2>
-
+    <section className="demo">
+      <div className="demo-text">
+        <h2>Try the idea yourself</h2>
         <p>
-          In the white-label platform, admins can apply their logo, colors,
-          and theme across the dashboard and admin panel.
+          In the real product, an admin sets a brand&apos;s colours once and every dashboard picks them
+          up. This is a tiny version of that. Pick a brand:
         </p>
-
-        <p>
-          Try a fictional brand below to see the idea in action.
-        </p>
-
-        <div className="brand-options" aria-label="Choose a sample brand">
-          {brands.map((item, index) => (
+        <div className="demo-buttons">
+          {brands.map((item) => (
             <button
               type="button"
               key={item.name}
-              aria-pressed={brandIndex === index}
-              onClick={() => setBrandIndex(index)}
+              aria-pressed={item.name === brand.name}
+              onClick={() => setBrand(item)}
             >
-              <span
-                className="brand-swatch"
-                style={{ background: item.primary }}
-                aria-hidden="true"
-              />
+              <span style={{ background: item.primary }} aria-hidden="true" />
               {item.name}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="brand-preview" style={style}>
-        <header className="brand-preview-header">
-          <div className="brand-identity">
-            <span className="brand-mark">{brand.mark}</span>
-            <strong>{brand.name}</strong>
+      <div className="demo-screen" style={style} aria-label={`${brand.name} sample dashboard`}>
+        <div className="demo-bar">
+          <strong>{brand.name}</strong>
+          <span>Admin</span>
+        </div>
+        <div className="demo-body">
+          <div className="demo-side">
+            <span className="active">Dashboard</span>
+            <span>Applications</span>
+            <span>Wallet</span>
+            <span>Settings</span>
           </div>
-          <span className="brand-demo-label">Sample workspace</span>
-        </header>
-
-        <div className="brand-preview-body">
-          <div className="brand-preview-nav" aria-hidden="true">
-            <span className="brand-nav-active">Overview</span>
-            <span>Transactions</span>
-            <span>Customers</span>
-          </div>
-
-          <div className="brand-preview-content">
-            <p className="brand-welcome">Welcome to your workspace</p>
-            <h3>Here’s the overview.</h3>
-
-            <div className="brand-metrics">
+          <div className="demo-main">
+            <p>Welcome back 👋</p>
+            <div className="demo-cards">
               <div>
-                <span>Collections</span>
-                <strong>₹2,48,500</strong>
+                <small>Collections</small>
+                <b>₹2,48,500</b>
               </div>
               <div>
-                <span>Transactions</span>
-                <strong>128</strong>
+                <small>Transactions</small>
+                <b>128</b>
               </div>
             </div>
-
-            <div className="brand-sample-table">
-              <div>
-                <span>Recent activity</span>
-                <span>Status</span>
-              </div>
-              <div>
-                <span>Sample collection</span>
-                <span>Completed</span>
-              </div>
-              <div>
-                <span>Sample transfer</span>
-                <span>Processing</span>
-              </div>
+            <div className="demo-row">
+              <span>Sample payout</span>
+              <em>Completed</em>
             </div>
-
-            <div className="brand-action-sample">Brand preview</div>
+            <div className="demo-row">
+              <span>Sample transfer</span>
+              <em>Processing</em>
+            </div>
+            <span className="demo-cta">Add funds</span>
           </div>
         </div>
-
-        <p className="brand-preview-note" role="status">
-          {brand.name} branding applied · Illustrative sample data
-        </p>
       </div>
     </section>
   );

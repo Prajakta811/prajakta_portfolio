@@ -1,304 +1,306 @@
-import Link from "next/link";
-import { backendExperience } from "./data/backend";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import BackendSection from "./components/BackendSection";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import ProjectCard from "./components/ProjectCard";
+import { education, experience, liveSites, profile, skills } from "./data/profile";
 import { projects } from "./data/projects";
 
-const skills = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "Fastify",
-  "PostgreSQL",
-  "Prisma",
-  "Redis",
-  "BullMQ",
+const marqueeItems = [
+  "React", "Next.js", "TypeScript", "Node.js", "Fastify", "PostgreSQL",
+  "Prisma", "Redis", "BullMQ", "TanStack Query", "Tailwind CSS", "REST APIs",
 ];
-
-function ProjectCover({ slug }: { slug: string }) {
-  switch (slug) {
-    case "trexo-admin":
-      return (
-        <>
-          Trexo<span>Admin</span>
-        </>
-      );
-
-    case "sai-siddhi":
-      return (
-        <>
-          Sai<span>Siddhi.</span>
-        </>
-      );
-
-    case "trexo-edge":
-      return (
-        <>
-          trexo<span>edge ↗</span>
-        </>
-      );
-
-    default:
-      return (
-        <>
-          One platform.<span>Many identities.</span>
-        </>
-      );
-  }
-}
 
 export default function Home() {
   return (
-    <main id="top">
-      <a href="#work" className="skip-link">
-        Skip to projects
-      </a>
+    <>
+      <div id="top" />
+      <Header />
 
-      <header className="portfolio-nav section-shell">
-        <Link href="/" className="personal-logo">
-          Prajakta<span>.</span>
-        </Link>
-
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#backend">Backend</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact ↗</a>
-          <a href="/resume/prajakta-shinde-resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
-        </nav>
-      </header>
-
-      <section className="personal-hero section-shell">
-        <div className="hero-kicker">
-          <span>FULL STACK DEVELOPER</span>
-          <span>BASED IN INDIA</span>
-        </div>
-
-        <h1>
-          Thoughtful interfaces.
-          <br />
-          <span className="hero-second-line">
-            <em>Powerful</em> <span className="outline-text">systems.</span>
-          </span>
-        </h1>
-
-        <div className="hero-details">
-          <p>
-            Hi, I’m Prajakta. I work across frontend and backend
-            development in fintech — building the screens people use
-            and connecting them to the systems underneath.
-          </p>
-
-          <a className="text-link" href="#work">
-            A few things I’ve worked on
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-
-        <div className="hero-footnote">
-          <span>Currently building financial products.</span>
-          <span className="handwritten">
-            From pixels to PostgreSQL.
-          </span>
-        </div>
-      </section>
-
-      <section
-        className="skills-band"
-        aria-label="Technologies I work with"
-      >
-        <div className="skills-track">
-          {[0, 1].map((copy) => (
-            <div
-              className="skills-group"
-              key={copy}
-              aria-hidden={copy === 1 ? true : undefined}
-            >
-              {skills.map((skill) => (
-                <span key={skill}>
-                  {skill}
-                  <span
-                    className="skill-separator"
-                    aria-hidden="true"
-                  >
-                    /
-                  </span>
-                </span>
-              ))}
+      <main>
+        {/* Intro */}
+        <section className="hero container">
+          <div className="hero-text">
+            <p className="status intro" style={{ "--d": "0s" } as CSSProperties}>
+              <span className="status-dot" aria-hidden="true" />
+              Full Stack Developer at Trexo Fintech
+            </p>
+            <h1 className="intro" style={{ "--d": "0.1s" } as CSSProperties}>
+              Hi, I&apos;m Prajakta. I build fintech products, from the <em>screen</em> down to the{" "}
+              <em>database</em>.
+            </h1>
+            <p className="lead intro" style={{ "--d": "0.25s" } as CSSProperties}>
+              For the last 2 years I&apos;ve been working on banking admin panels, a payments platform
+              for businesses, and a white-label product other companies sell under their own brand.
+            </p>
+            <div className="hero-actions intro" style={{ "--d": "0.4s" } as CSSProperties}>
+              <a href="#work" className="button">
+                See my work <span aria-hidden="true">→</span>
+              </a>
+              <a href={profile.resume} download="Prajakta-Shinde-Resume.pdf" className="button button-light">
+                Download resume ↓
+              </a>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="work" className="work-section section-shell">
-        <div className="work-heading">
-          <div>
-            <p className="eyebrow muted">01 — SELECTED WORK</p>
-            <h2>
-              Products I’ve helped build<span>.</span>
-            </h2>
           </div>
 
-          <p>
-            Admin workspaces, customer platforms,
-            <br />
-            and the connections between them.
-          </p>
-        </div>
-
-        <div className="work-grid">
-          {projects.map((project, index) => (
-            <Link
-              href={`/projects/${project.slug}`}
-              className={`work-card work-card-${index + 1}`}
-              key={project.slug}
-            >
-              <div className="work-cover">
-                <div className="cover-topline">
-                  <span>
-                    {project.number} / PRODUCT EXPERIENCE
-                  </span>
-                  <span className="cover-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </div>
-
-                <div className="cover-title" aria-hidden="true">
-                  <ProjectCover slug={project.slug} />
-                </div>
-
-                <div className="cover-bottomline">
-                  <span>{project.role}</span>
-                  <span>
-                    {project.slug === "trexo-admin"
-                      ? "IN DEVELOPMENT"
-                      : "PRODUCT WORK"}
-                  </span>
-                </div>
+          <div className="hero-visual intro" style={{ "--d": "0.3s" } as CSSProperties}>
+            {/* little floating notifications, purely decorative */}
+            <div className="float-card float-1" aria-hidden="true">
+              <span className="float-icon ok">✓</span>
+              <div>
+                <b>Payout successful</b>
+                <small>₹2,48,000 · IMPS</small>
               </div>
-
-              <div className="work-card-copy">
-                <p className="eyebrow muted">
-                  {project.category}
-                </p>
-                <h3>{project.title}</h3>
-                <p>{project.summary}</p>
-
-                <span className="case-study-link">
-                  Explore project
-                  <span aria-hidden="true">↗</span>
-                </span>
+            </div>
+            <div className="float-card float-2" aria-hidden="true">
+              <span className="float-icon api">{"{}"}</span>
+              <div>
+                <b>GET /transactions</b>
+                <small>200 OK · 84ms</small>
               </div>
-            </Link>
-          ))}
+            </div>
+            <div className="float-card float-3" aria-hidden="true">
+              <span className="float-icon hook">↗</span>
+              <div>
+                <b>Webhook delivered</b>
+                <small>merchant notified</small>
+              </div>
+            </div>
+
+            <div className="hero-shot">
+              <Image
+                src="/work/trexo-edge/dashboard.jpg"
+                alt="Trexo Edge dashboard"
+                width={1800}
+                height={1037}
+                priority
+                sizes="(max-width: 860px) 100vw, 45vw"
+              />
+            </div>
+
+            <aside className="facts" aria-label="Quick facts">
+              <div>
+                <span>Based in</span>
+                <p>{profile.location}</p>
+              </div>
+              <div>
+                <span>Experience</span>
+                <p>2 years in fintech</p>
+              </div>
+              <div>
+                <span>Day to day</span>
+                <p>React, Next.js, Node.js, PostgreSQL</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* Scrolling strip of tech */}
+        <div className="marquee" aria-label="Technologies I use">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                {marqueeItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
-      </section>
 
-      <section id="backend" className="backend-section section-shell">
-        <div className="work-heading"><div><p className="eyebrow muted">BEYOND THE INTERFACE</p><h2>Backend engineering<span>.</span></h2></div><p>Contributions across the fintech services<br />behind customer and operational experiences.</p></div>
-        <div className="backend-grid">{backendExperience.map(item => <article className="backend-card" key={item.title}><p className="eyebrow muted">{item.stack}</p><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
-        <Link href="/projects/trexo-edge" className="text-link backend-project-link">Explore the full stack product story <span aria-hidden="true">↗</span></Link>
-      </section>
+        {/* Projects */}
+        <section id="work" className="section container reveal">
+          <div className="section-head">
+            <div>
+              <p className="label">Projects</p>
+              <h2>Selected work</h2>
+            </div>
+            <p>
+              Four products I&apos;ve worked on at Trexo. Click any of them for screenshots and what I
+              actually did.
+            </p>
+          </div>
 
-      <section id="about" className="personal-about section-shell">
-        <div>
-          <p className="eyebrow muted">02 — A LITTLE ABOUT ME</p>
-          <h2>
-            Frontend roots.
-            <br />
-            <em>A wider perspective.</em>
-          </h2>
-        </div>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
 
-        <div className="about-prose">
-          <p>
-            I started with the part of a product you can see and
-            interact with. Working in fintech led me further into
-            APIs, databases, background jobs, and payment workflows.
-          </p>
+        <BackendSection />
 
-          <p>
-            What I enjoy most is following the whole journey:
-            someone clicks a button, a request reaches a service,
-            data changes, and the interface tells them what happened.
-          </p>
+        {/* Live production websites */}
+        <section id="live" className="section container reveal">
+          <div className="section-head">
+            <div>
+              <p className="label">In production</p>
+              <h2>Live websites</h2>
+            </div>
+            <p>Public sites that are live right now. Go ahead and click through.</p>
+          </div>
 
-          <p>
-            I’m continuing to deepen my understanding of system
-            design, data consistency, and how software behaves
-            when things fail.
-          </p>
+          <div className="live-grid">
+            {liveSites.map((site) => (
+              <a key={site.url} href={site.url} target="_blank" rel="noopener noreferrer" className="live-card">
+                <div className="live-browser">
+                  <div className="live-bar" aria-hidden="true">
+                    <span /><span /><span />
+                    <em>{site.domain}</em>
+                  </div>
+                  <Image src={site.image} alt={`${site.name} homepage`} width={1440} height={900} sizes="(max-width: 860px) 100vw, 50vw" />
+                </div>
+                <div className="live-body">
+                  <h3>
+                    {site.name} <span aria-hidden="true">↗</span>
+                  </h3>
+                  <p>{site.text}</p>
+                  <ul className="tags">
+                    {site.tech.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
 
-          <div className="about-signature">Prajakta</div>
-        </div>
-      </section>
+        {/* Experience + education */}
+        <section id="experience" className="section container reveal">
+          <div className="section-head">
+            <div>
+              <p className="label">Career</p>
+              <h2>Experience</h2>
+            </div>
+          </div>
 
-      <section className="engineering-notes section-shell">
-        <p className="eyebrow muted">
-          A FEW THINGS I PAY ATTENTION TO
-        </p>
-
-        <div className="notes-grid">
-          {[
-            {
-              number: "01",
-              title: "What happens next?",
-              description:
-                "A useful interface makes the next step clear, especially when an operation is pending or fails.",
-            },
-            {
-              number: "02",
-              title: "Where does the data go?",
-              description:
-                "Understanding the API and database helps me build better frontend experiences.",
-            },
-            {
-              number: "03",
-              title: "Can someone maintain this?",
-              description:
-                "Clear components, readable code, and sensible boundaries matter after the first release.",
-            },
-          ].map((note) => (
-            <article key={note.number}>
-              <span className="note-number">{note.number}</span>
-              <h3>{note.title}</h3>
-              <p>{note.description}</p>
+          {experience.map((job) => (
+            <article className="job-card" key={job.company}>
+              <div className="job-top">
+                <span className="job-logo" aria-hidden="true">T</span>
+                <div>
+                  <h3>{job.role}</h3>
+                  <p>
+                    {job.company} · {job.place}
+                  </p>
+                </div>
+                <span className="badge">Current</span>
+              </div>
+              <ul className="job-points">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </article>
           ))}
-        </div>
-      </section>
 
-      <section
-        id="contact"
-        className="personal-contact section-shell"
-      >
-        <p className="eyebrow muted">03 — LET’S TALK</p>
+          <h3 className="subhead">Education</h3>
+          <div className="edu-grid">
+            {education.map((item) => (
+              <article className="edu-card" key={item.school}>
+                <span aria-hidden="true">🎓</span>
+                <div>
+                  <h4>{item.school}</h4>
+                  <p>{item.course}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-        <h2>
-          Have something
-          <br />
-          <em>worth building?</em>
-        </h2>
+        {/* Skills */}
+        <section className="section container reveal">
+          <div className="section-head">
+            <div>
+              <p className="label">Toolbox</p>
+              <h2>What I work with</h2>
+            </div>
+          </div>
+          <div className="skills">
+            {skills.map((row) => (
+              <div className="skill-card" key={row.group}>
+                <h3>{row.group}</h3>
+                <ul className="tags">
+                  {row.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <p>
-          I’m interested in thoughtful teams, useful products,
-          and opportunities to grow as a full stack developer.
-        </p>
+        {/* About */}
+        <section id="about" className="section container about reveal">
+          <div>
+            <p className="label">About</p>
+            <h2>A bit about me</h2>
+            <blockquote>
+              &ldquo;When a payment shows the wrong status, I want to know <em>exactly</em> why.&rdquo;
+            </blockquote>
+          </div>
+          <div className="about-text">
+            <p>
+              I studied engineering at K.B.P. College in Satara, and later joined Masai School&apos;s
+              full-time web development program. That&apos;s where I properly started building things,
+              and I haven&apos;t stopped since.
+            </p>
+            <p>
+              I joined Trexo to work on the frontend. Fintech pulled me further in than I expected: to
+              understand why a payment shows the wrong status, you have to follow it through the API,
+              the queue, the bank callback and the database. These days I&apos;m as likely to be writing
+              a Fastify route or a SQL query as a React component.
+            </p>
+            <p>
+              I like screens that tell people exactly what&apos;s going on, and code the next person can
+              read without asking me. I&apos;m now looking to grow further as a full stack developer,
+              especially in system design and backend work.
+            </p>
+          </div>
+        </section>
 
-        <a className="text-link resume-download" href="/resume/prajakta-shinde-resume.pdf" download="Prajakta-Shinde-Resume.pdf">Download Resume <span aria-hidden="true">↓</span></a>
-        <p className="contact-name">Prajakata Balasaheb Shinde</p>
-        <div className="contact-links">
-          <a href="mailto:prajaktas811@gmail.com"><span>Email</span><strong>prajaktas811@gmail.com ↗</strong></a>
-          <a href="tel:+917058483374"><span>Phone</span><strong>+91 7058483374 ↗</strong></a>
-          <a href="https://github.com/Prajakta811" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>Prajakta811 ↗</strong></a>
-          <a href="https://www.linkedin.com/in/iam-prajakta-shinde/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect on LinkedIn ↗</strong></a>
-        </div>
-      </section>
+        {/* Contact */}
+        <section id="contact" className="contact container reveal">
+          <p className="label">Contact</p>
+          <h2>Let&apos;s talk.</h2>
+          <p>
+            Hiring, working on something interesting, or just want to say hello? Email is the best way
+            to reach me.
+          </p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email} ↗
+          </a>
 
-      <footer className="personal-footer section-shell">
-        <span>© 2026 Prajakta</span>
-       
-        <a href="#top">Back to top ↑</a>
-      </footer>
-    </main>
+          <ul className="contact-links">
+            <li>
+              <span>Phone</span>
+              <a href={profile.phoneLink}>{profile.phone}</a>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                {profile.linkedinHandle}
+              </a>
+            </li>
+            <li>
+              <span>GitHub</span>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                {profile.githubHandle}
+              </a>
+            </li>
+            <li>
+              <span>Resume</span>
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer">
+                View PDF
+              </a>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <Footer />
+    </>
   );
 }
