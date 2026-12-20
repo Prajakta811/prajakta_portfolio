@@ -104,7 +104,6 @@ export const projects: Project[] = [
     screenshots: [
       { src: "/work/live/sai-siddhi-website.jpg", title: "Public website", caption: "The society's live website at shreesaisiddhi.co.in." },
       { src: "/work/sai-siddhi/sign-in.jpg", title: "Sign in", caption: "Login for admin, maker and checker users." },
-      { src: "/work/sai-siddhi/customer-summary.jpg", title: "Customer summary", caption: "Customer, account and personal details on one page." },
       { src: "/work/sai-siddhi/reconciliation.jpg", title: "Reconciliation", caption: "Bank entries waiting to be mapped to accounts." },
       { src: "/work/sai-siddhi/transfer.jpg", title: "Manual transfer", caption: "Posting a manual entry with ledger type, dates and supporting documents." },
       { src: "/work/sai-siddhi/staff.jpg", title: "Staff", caption: "Managing staff accounts and their access." },

@@ -28,7 +28,9 @@ export default function Gallery({ screenshots }: { screenshots: Screenshot[] }) 
   return (
     <section className="gallery">
       <h2>Screenshots</h2>
-      <p className="muted">Click any image to see it full size.</p>
+      <p className="muted">
+        Click any image to see it full size. Customer and financial data is blurred for privacy.
+      </p>
 
       <div className="gallery-grid">
         {screenshots.map((shot, i) => (
